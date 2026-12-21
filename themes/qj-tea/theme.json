@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "extends": "qingjian",
+  "meta": {
+    "id": "qj-tea",
+    "name": "桂花乌龙 · 双行中英",
+    "license": "GPL-3.0-or-later"
+  },
+  "components": {
+    "bilingual": {
+      "type": "frame",
+      "direction": "column",
+      "padding": [
+        8,
+        10,
+        8,
+        10
+      ],
+      "gap": 2,
+      "children": [
+        {
+          "type": "frame",
+          "id": "highlight",
+          "when": "highlighted",
+          "position": "absolute",
+          "inset": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fill": "@accent",
+          "radius": 12,
+          "transition": {
+            "duration": 100,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "type": "frame",
+          "align_self": "center",
+          "children": [
+            {
+              "type": "text",
+              "bind": "index",
+              "font": "index",
+              "margin": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "color": {
+                "if": "highlighted",
+                "then": "@hl_faint",
+                "else": "@faint"
+              }
+            },
+            {
+              "type": "use",
+              "component": "word"
+            }
+          ]
+        },
+        {
+          "type": "annotation",
+          "bind": "annotation",
+          "when": "annotation_slot",
+          "align_self": "center",
+          "font": "annotation",
+          "tones": [
+            "gloss",
+            "fresh"
+          ],
+          "senses": 1,
+          "gloss": {
+            "if": "highlighted",
+            "then": "@hl_gloss",
+            "else": "@gloss"
+          },
+          "fresh": {
+            "if": "highlighted",
+            "then": "@hl_fresh",
+            "else": "@fresh"
+          },
+          "faint": {
+            "if": "highlighted",
+            "then": "@hl_faint",
+            "else": "@faint"
+          }
+        }
+      ]
+    }
+  },
+  "windows": {
+    "horizontal": {
+      "children": [
+        {
+          "type": "use",
+          "component": "top_line"
+        },
+        {
+          "type": "frame",
+          "when": "candidates",
+          "align_self": "stretch",
+          "gap": 6,
+          "children": [
+            {
+              "type": "repeat",
+              "bind": "candidates",
+              "component": "bilingual"
+            },
+            {
+              "type": "frame",
+              "when": "page",
+              "align_self": "center",
+              "margin": [
+                0,
+                0,
+                0,
+                "auto"
+              ],
+              "padding": [
+                0,
+                0,
+                0,
+                5
+              ],
+              "children": [
+                {
+                  "type": "use",
+                  "component": "pager"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "radius": 16
+    }
+  },
+  "variables": {
+    "surface": "#FFF7E9",
+    "text": "#442F23",
+    "gloss": "#79543D",
+    "accent": "#F7D19A",
+    "hl_text": "#472708",
+    "hl_gloss": "#673409",
+    "fresh": "#B84517",
+    "hl_fresh": "#673409",
+    "faint": "#79543D",
+    "hl_faint": "#673409",
+    "cloud": "#79543D",
+    "hl_cloud": "#472708"
+  }
+}

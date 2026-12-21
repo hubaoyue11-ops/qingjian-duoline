@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "extends": "qingjian",
+  "meta": {
+    "id": "qj-mist",
+    "name": "薄荷白 · 双行中英",
+    "license": "GPL-3.0-or-later"
+  },
+  "components": {
+    "bilingual": {
+      "type": "frame",
+      "direction": "column",
+      "padding": [
+        5,
+        7,
+        5,
+        7
+      ],
+      "gap": 2,
+      "children": [
+        {
+          "type": "frame",
+          "id": "highlight",
+          "when": "highlighted",
+          "position": "absolute",
+          "inset": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fill": "@accent",
+          "radius": 4,
+          "transition": {
+            "duration": 100,
+            "easing": "ease-out"
+          }
+        },
+        {
+          "type": "frame",
+          "align_self": "start",
+          "children": [
+            {
+              "type": "text",
+              "bind": "index",
+              "font": "index",
+              "margin": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "color": {
+                "if": "highlighted",
+                "then": "@hl_faint",
+                "else": "@faint"
+              }
+            },
+            {
+              "type": "use",
+              "component": "word"
+            }
+          ]
+        },
+        {
+          "type": "annotation",
+          "bind": "annotation",
+          "when": "annotation_slot",
+          "align_self": "start",
+          "font": "annotation",
+          "tones": [
+            "gloss",
+            "fresh"
+          ],
+          "senses": 1,
+          "gloss": {
+            "if": "highlighted",
+            "then": "@hl_gloss",
+            "else": "@gloss"
+          },
+          "fresh": {
+            "if": "highlighted",
+            "then": "@hl_fresh",
+            "else": "@fresh"
+          },
+          "faint": {
+            "if": "highlighted",
+            "then": "@hl_faint",
+            "else": "@faint"
+          }
+        }
+      ]
+    }
+  },
+  "windows": {
+    "horizontal": {
+      "children": [
+        {
+          "type": "use",
+          "component": "top_line"
+        },
+        {
+          "type": "frame",
+          "when": "candidates",
+          "align_self": "stretch",
+          "gap": 3,
+          "children": [
+            {
+              "type": "repeat",
+              "bind": "candidates",
+              "component": "bilingual"
+            },
+            {
+              "type": "frame",
+              "when": "page",
+              "align_self": "center",
+              "margin": [
+                0,
+                0,
+                0,
+                "auto"
+              ],
+              "padding": [
+                0,
+                0,
+                0,
+                5
+              ],
+              "children": [
+                {
+                  "type": "use",
+                  "component": "pager"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "radius": 8
+    }
+  },
+  "variables": {
+    "surface": "#F4FBF9",
+    "text": "#153934",
+    "gloss": "#30675A",
+    "accent": "#00695E",
+    "hl_text": "#FFFFFF",
+    "hl_gloss": "#D6FFF3",
+    "fresh": "#AE440C",
+    "hl_fresh": "#D6FFF3",
+    "faint": "#30675A",
+    "hl_faint": "#D6FFF3",
+    "cloud": "#30675A",
+    "hl_cloud": "#FFFFFF"
+  }
+}
