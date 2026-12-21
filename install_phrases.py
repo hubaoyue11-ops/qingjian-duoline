@@ -1,18 +1,22 @@
 """Install the offline phrase pack into Qingjian's macOS data directory."""
 from pathlib import Path
 from tempfile import NamedTemporaryFile, mkdtemp
+import argparse
 import re
 import shutil
 
 
-def install(root):
-    source = Path(__file__).with_name("phrases.tsv")
+def install(root, extra=None):
+    lines = (Path(__file__).with_name("phrases.tsv").read_text(encoding="utf-8").splitlines()
+             if extra is None else extra)
     entries = {}
-    for line in source.read_text(encoding="utf-8").splitlines():
+    for line in lines:
         word, pinyin, english = line.split("\t")
+        english = english.strip()
         if (not re.fullmatch("[一-龥]+", word) or word in entries
                 or not re.fullmatch("[a-z]+( [a-z]+)*", pinyin)
-                or len(word) != len(pinyin.split()) or not english.strip() or "|" in english):
+                or len(word) != len(pinyin.split()) or not english or "|" in english
+                or not english.isprintable()):
             raise ValueError(word)
         entries[word] = pinyin, english
 
@@ -48,8 +52,31 @@ def install(root):
         Path(temp.name).replace(path)
 
 
+def lookup(root, word):
+    path = root / "learning/user-glossary-en.tsv"
+    result = None
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            fields = line.split("\t")
+            if len(fields) > 1 and fields[0] == word:
+                result = fields[1]
+    return result
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="青简双行 · 安装词句包或管理本机译文")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--check", metavar="中文", help="查本机个人英文释义表")
+    group.add_argument("--add", nargs=3, metavar=("中文", "拼音", "英文"),
+                       help="仅补充本机词条，不修改项目文件")
+    args = parser.parse_args()
     data = Path.home() / "Library/Application Support/Qingjian"
     if not (data / "config.toml").is_file():
         raise SystemExit("请先安装并启用 macOS 版青简")
-    install(data)
+    if args.check is not None:
+        print(lookup(data, args.check) or "个人英文释义表未收录，青简还会查询内置词库。")
+    elif args.add:
+        install(data, ["\t".join(args.add)])
+        print("本机译文：", lookup(data, args.add[0]))
+    else:
+        install(data)
